@@ -1,152 +1,116 @@
-/* script.js — logika tampilan. Isi/konten ada di data.js */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const waLink=t=>`https://wa.me/${CFG.wa}${t?'?text='+encodeURIComponent(t):''}`;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
-/* reveal (didefinisikan di awal agar bisa dipakai render) */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-function revealScan(){$$('.rv:not(.in)').forEach(e=>{if(e.offsetParent!==null||e.getClientRects().length)io.observe(e)})}
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#heroPhoto').src=PHOTO;$('#avImg').src=PHOTO;$('#certPic').src=IMG.cert;
+const waLink=(t)=>`https://wa.me/${CFG.wa}${t?'?text='+encodeURIComponent(t):''}`;
+$('#waBtn').href=waLink('Halo Ihsan, aku lihat portofoliomu dan ingin berdiskusi.');
 
-/* ---- tema ---- */
+/* theme / menu / parallax */
 $('#theme').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
-
-/* ---- menu mobile ---- */
 const mm=$('#mmenu'),bg=$('#burger');
 function menu(on){mm.classList.toggle('on',on);bg.classList.toggle('open',on);bg.setAttribute('aria-expanded',on);mm.setAttribute('aria-hidden',!on);document.body.style.overflow=on?'hidden':''}
 bg.onclick=()=>menu(!mm.classList.contains('on'));
 $$('#mmenu a').forEach(a=>a.onclick=()=>menu(false));
 addEventListener('resize',()=>{if(innerWidth>900)menu(false)});
-$('#mfoot').innerHTML=`<a class="btn p" href="${esc(waLink('Halo Ihsan!'))}" target="_blank" rel="noopener" style="flex:1;justify-content:center">WhatsApp</a><a class="btn s" href="${esc(CFG.ig)}" target="_blank" rel="noopener" style="flex:1;justify-content:center">Instagram</a>`;
+const hero=$('#home');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3))});
+hero.addEventListener('pointerleave',()=>hero.style.setProperty('--mx',0));
 
-/* ---- teks ---- */
-$('#bio').textContent=BIO;
-$('#waBtn').href=waLink('Halo Ihsan, aku lihat portofoliomu dan ingin berdiskusi.');
+/* typed headings */
+function typeIn(el){const txt=el.dataset.type.replace(/&amp;/g,'&');if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=txt;return}
+  el.innerHTML='<span></span><i></i>';const sp=el.firstChild;let i=0;(function t(){sp.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(t,45)})()}
+const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tio.unobserve(e.target);typeIn(e.target)}}),{threshold:.6});
+$$('[data-type]').forEach(e=>tio.observe(e));
 
-/* ---- karya ---- */
-let filt='all';
-const catN=k=>CATS[k].name;
-function renderFilt(){
-  const all=[['all','Semua',WORKS.length],...Object.keys(CATS).map(k=>[k,CATS[k].name+' '+CATS[k].ratio,WORKS.filter(w=>w.cat===k).length])];
-  $('#filt').innerHTML=all.map(([k,n,c])=>`<button class="${k===filt?'on':''}" data-k="${k}">${esc(n)}<small>${c}</small></button>`).join('');
-  $$('#filt button').forEach(b=>b.onclick=()=>{filt=b.dataset.k;renderFilt();renderWorks()})}
-function renderWorks(){
-  const L=WORKS.filter(w=>filt==='all'||w.cat===filt);
-  $('#workGrid').innerHTML=L.map((w,i)=>`<article class="pcard rv" style="--d:${(i%3)*.07}s" data-id="${w.id}" tabindex="0" role="button" aria-label="Buka ${esc(w.title)}"><div class="thumb" style="--a:${CATS[w.cat].a}"><img src="${w.img}" alt="${esc(w.title)}" loading="lazy"></div><h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p><div class="pfoot"><small>${esc(w.type)} · ${CATS[w.cat].ratio}</small><span class="mini">Detail →</span></div></article>`).join('');
-  $$('.pcard').forEach(c=>{const go=()=>{location.hash='#/karya/'+c.dataset.id};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}});
-  revealScan()}
-renderFilt();renderWorks();
+/* ---------- gallery ---------- */
+const catKeys=Object.keys(CATS);let cat='feed',act=0,list=[],items=[],auto;
+const cf=$('#cf');
+$('#tabs').insertAdjacentHTML('beforeend',catKeys.map((k,i)=>`<button role="tab" data-k="${k}" class="${i?'':'on'}" aria-selected="${!i}">${CATS[k].name}<small>${CATS[k].ratio}</small></button>`).join(''));
+function setCat(k){cat=k;act=0;list=WORKS.filter(w=>w.cat===k);
+  $$('#tabs button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('#ind').style.transform=`translateX(${catKeys.indexOf(k)*100}%)`;
+  cf.className='cf '+k;cf.innerHTML=list.map((w,i)=>`<div class="cfi" data-i="${i}" role="button" aria-label="${esc(w.title)}"><img src="${w.img}" alt="${esc(w.title)}"></div>`).join('');
+  items=$$('.cfi',cf);items.forEach(el=>el.onclick=()=>{const i=+el.dataset.i;i===act?openWork(list[i].id):go(i)});
+  $('#dots').innerHTML=list.length>1?list.map((w,i)=>`<button data-i="${i}" aria-label="Karya ${i+1}"></button>`).join(''):'';
+  layout();restart()}
+function layout(){const n=list.length;
+  items.forEach((el,i)=>{let o=i-act;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o),w=el.offsetWidth||200;
+    if(a>3){el.style.opacity=0;el.style.pointerEvents='none';el.style.transform=`translate(-50%,-50%) scale(.5)`;return}
+    const x=Math.sign(o)*w*(a?.62+.42*(a-1):0);
+    el.style.pointerEvents='auto';el.style.opacity=1-a*.25;el.style.zIndex=10-a;el.style.filter=a?`brightness(${1-a*.2})`:'none';
+    el.style.transform=`translate(calc(-50% + ${x}px),-50%) translateZ(${-a*100}px) rotateY(${-Math.sign(o)*(a?16:0)}deg) scale(${1-a*.1})`;
+    el.classList.toggle('c',a===0)});
+  $$('#dots button').forEach((b,i)=>b.classList.toggle('on',i===act));
+  const p=list[act];$('#cap2').innerHTML=`<div class="ty">${esc(p.type)} · ${CATS[p.cat].name} ${CATS[p.cat].ratio}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><a data-open="${p.id}" tabindex="0" role="button">Lihat Karya →</a>`}
+function go(i){const n=list.length;act=(i+n)%n;layout();restart()}
+function restart(){clearInterval(auto);if(list.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)auto=setInterval(()=>go(act+1),6500)}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.k)};
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+cf.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(act+1);if(e.key==='ArrowLeft')go(act-1)});
+cf.addEventListener('mouseenter',()=>clearInterval(auto));cf.addEventListener('mouseleave',restart);
+let sx=null;cf.addEventListener('pointerdown',e=>sx=e.clientX);addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50&&list.length>1&&cf.matches(':hover,:focus-within'))go(act+(e.clientX<sx?1:-1));sx=null});
+$('#cap2').addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a)openWork(a.dataset.open)});
+$('#cap2').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.open)openWork(e.target.dataset.open)});
+addEventListener('resize',layout);setCat('feed');
 
-/* ---- sertifikat & aplikasi ---- */
-$('#certGrid').innerHTML=CERTS.map(c=>`<div class="cert rv" data-id="${c.id}" tabindex="0" role="button" aria-label="Perbesar ${esc(c.title)}"><div class="im"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy"></div><p>${esc(c.title)}</p><small>${esc(c.by)}</small></div>`).join('');
-function zoom(src){const lb=$('#lb');lb.innerHTML=`<img src="${src}" alt="">`;lb.classList.add('on')}
-$$('.cert').forEach(el=>{const o=()=>zoom(CERTS.find(x=>x.id===el.dataset.id).img);el.onclick=o;el.onkeydown=e=>{if(e.key==='Enter')o()}});
+/* ---------- modals ---------- */
+function openModal(html){$('#sheet').innerHTML=`<button class="ico-btn x" aria-label="Tutup" id="mx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`+html;$('#modal').classList.add('on');document.body.style.overflow='hidden';$('#mx').onclick=closeModal}
+function closeModal(){$('#modal').classList.remove('on');document.body.style.overflow=''}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function openWork(id){const i=WORKS.findIndex(w=>w.id===id),w=WORKS[i];
+  openModal(`<div class="wk ${w.cat==='land'?'land':''}"><div class="wimg"><img src="${w.img}" alt="${esc(w.title)}"></div><div class="winfo"><div class="eyebrow">${esc(w.type)} · ${CATS[w.cat].name} ${CATS[w.cat].ratio}</div><h3>${esc(w.title)}</h3><p class="d">${esc(w.desc)}</p><div class="nav2"><button class="ico-btn" data-n="-1" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ico-btn" data-n="1" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span>${i+1} / ${WORKS.length}</span></div></div></div>`);
+  $$('[data-n]',$('#sheet')).forEach(b=>b.onclick=()=>openWork(WORKS[(i+ +b.dataset.n+WORKS.length)%WORKS.length].id))}
+$('#more').onclick=()=>{openModal(`<h3>Semua Karya</h3><div class="allg">`+catKeys.map(k=>`<h5>${CATS[k].name} · ${CATS[k].ratio}</h5><div class="gr ${k==='land'?'land':''}" style="--a:${CATS[k].a}">`+WORKS.filter(w=>w.cat===k).map(w=>`<button data-w="${w.id}" aria-label="${esc(w.title)}"><img src="${w.img}" alt="${esc(w.title)}" loading="lazy"></button>`).join('')+`</div>`).join('')+`</div>`);
+  $('#sheet').onclick=e=>{const b=e.target.closest('[data-w]');if(b)openWork(b.dataset.w)}};
+function openMsg(){openModal(`<div class="eyebrow">Get In Touch</div><h3>Kirim pesan</h3><p class="winfo d" style="color:var(--mut);font-size:13.5px">Pesan akan dibuka di WhatsApp.</p><form id="mf" novalidate><input name="n" placeholder="Nama kamu" aria-label="Nama"><textarea name="m" placeholder="Tulis pesanmu…" aria-label="Pesan"></textarea><button class="btn d" style="justify-content:center;padding:13px" type="submit">Kirim lewat WhatsApp →</button></form>`);
+  $('#mf').onsubmit=e=>{e.preventDefault();const f=e.target;let ok=true;[['n',v=>v],['m',v=>v.length>=5]].forEach(([k,fn])=>{const bad=!fn(f[k].value.trim());f[k].classList.toggle('bad',bad);if(bad)ok=false});if(!ok)return;
+    window.open(waLink(`Halo Ihsan, aku ${f.n.value.trim()}. ${f.m.value.trim()}`),'_blank','noopener');closeModal()}}
+$('#sheet').onclick=null;
+
+/* lightbox & awards */
+function zoom(src){const lb=$('#lb');$('img',lb).src=src;lb.classList.add('on')}
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
-$('#techGrid').innerHTML=SOFT.map(t=>`<div class="ti rv"><div class="ic${t.img?' im':''}${t.inv?' inv':''}" style="${t.s||''}">${t.img?`<img src="${t.img}" alt="" loading="lazy">`:(t.h||t.t)}</div><span>${esc(t.n)}</span><small>${t.g==='edit'?'Editing':'Programming'}</small></div>`).join('');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#lb').classList.remove('on');menu(false)}});
+$('#certImg').onclick=$('#aCert').onclick=()=>zoom(IMG.cert);
+$('#certImg').onkeydown=e=>{if(e.key==='Enter')zoom(IMG.cert)};
+$('#aWork').onclick=()=>openWork('idul2');
 
-/* ---- tab ---- */
-const tabs=$$('#tabs button'),ids=['p-works','p-certs','p-tech'];
-function setTab(i){tabs.forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});$('#ind').style.transform=`translateX(${i*100}%)`;ids.forEach((k,j)=>$('#'+k).classList.toggle('on',i===j));revealScan()}
-tabs.forEach((b,i)=>b.onclick=()=>setTab(i));
+/* ---------- skills ---------- */
+const tile=t=>`<div class="tg" tabindex="0" aria-label="${esc(t.n)}"><div class="ic${t.img?' im':''}${t.inv?' inv':''}" style="${t.s||''}">${t.img?`<img src="${t.img}" alt="" loading="lazy">`:(t.h||t.t)}</div><span>${esc(t.n)}</span></div>`;
+$('#tgrid').innerHTML='<div class="tgl">Editing</div>'+SOFT.filter(t=>t.g==='edit').map(tile).join('')+'<div class="tgl">Programming</div>'+SOFT.filter(t=>t.g==='code').map(tile).join('');
 
-/* ---- halaman detail karya (rute hash) ---- */
-function openDetail(id){
-  const i=WORKS.findIndex(x=>x.id===id);if(i<0)return;const w=WORKS[i],P=WORKS[(i+WORKS.length-1)%WORKS.length],N=WORKS[(i+1)%WORKS.length];
-  $('#dbody').innerHTML=`<a class="back" href="#portfolio" id="bk">← Kembali</a>
-  <div class="dgrid"><div><div class="tag">${esc(w.type)} · ${CATS[w.cat].ratio}</div><h2>${esc(w.title)}</h2><p class="desc">${esc(w.desc)}</p>
-   <div class="mini-stats"><div class="ms"><b>${esc(CATS[w.cat].name)}</b><small>Jenis bingkai</small></div><div class="ms"><b>${CATS[w.cat].ratio}</b><small>Rasio</small></div></div>
-   <div class="dnav"><a class="btn s" href="#/karya/${P.id}">← ${esc(P.title.split(' — ')[0])}</a><a class="btn s" href="#/karya/${N.id}">${esc(N.title.split(' — ')[0])} →</a></div></div>
-   <div class="frame" id="fr"><img src="${w.img}" alt="${esc(w.title)}"></div></div>`;
-  const d=$('#detail');d.classList.add('on');d.scrollTop=0;document.body.style.overflow='hidden';
-  $('#fr').onclick=()=>zoom(w.img)}
-function closeDetail(){const d=$('#detail');if(!d.classList.contains('on'))return;d.classList.remove('on');document.body.style.overflow='';if(location.hash.startsWith('#/'))history.replaceState(null,'','#portfolio')}
-function route(){const m=location.hash.match(/^#\/karya\/(.+)$/);m?openDetail(m[1]):closeDetail()}
-addEventListener('hashchange',route);route();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').classList.remove('on');closeDetail();menu(false)}});
-
-/* ---- pengalaman, pendidikan, kelas ---- */
+/* ---------- pengalaman, pendidikan, kelas ---------- */
 $('#roleList').innerHTML=ROLES.map(r=>`<div class="role"><div class="bi">${r.ic}</div><b>${esc(r.t)}</b><span>${esc(r.d)}</span></div>`).join('');
-$('#eduList').innerHTML=EDU.map((e,i)=>`<div class="ei rv" style="--d:${i*.08}s"><div><b>${esc(e.t)}${e.badge?`<em class="bd">${esc(e.badge)}</em>`:''}</b><small>${esc(e.s)}</small></div><a class="go" href="${esc(e.ig)}" target="_blank" rel="noopener">Instagram ↗</a></div>`).join('');
-$('#crsList').innerHTML=COURSES.map((c,i)=>`<div class="ei rv" style="--d:${i*.08}s"><div><b>${esc(c.n)}</b><small>${esc(c.h)}</small></div><a class="go" href="${esc(c.ig)}" target="_blank" rel="noopener">Instagram ↗</a></div>`).join('');
+$('#eduList').innerHTML=EDU.map((e,i)=>`<div class="ei rv${e.now?' now':''}" style="--d:${i*.1}s"><div><b>${esc(e.t)}${e.badge?`<em class="bd">${esc(e.badge)}</em>`:''}</b><small>${esc(e.s)}</small></div><a href="${esc(e.ig)}" target="_blank" rel="noopener">Instagram ↗</a></div>`).join('');
+const IGI='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>';
+$('#crsList').innerHTML=COURSES.map((c,i)=>`<div class="crc rv" style="--d:${i*.1}s"><div class="bi">${IGI}</div><small>Kelas editing</small><b>${esc(c.n)}</b><em>${esc(c.h)}</em><a href="${esc(c.ig)}" target="_blank" rel="noopener">Instagram ↗</a></div>`).join('');
 
-/* ---- kontak ---- */
-const IC={wa:'M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z',ig:'M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z',mail:'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.6 19.6 7z'};
-const CL=[{k:'wa',n:'WhatsApp',v:CFG.waShow,h:waLink('Halo Ihsan!')},{k:'ig',n:'Instagram',v:CFG.igShow,h:CFG.ig},{k:'mail',n:'Email',v:CFG.email,h:'mailto:'+CFG.email}];
-$('#soc').innerHTML=CL.map(c=>`<a href="${esc(c.h)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="${IC[c.k]}"/></svg><div><b>${c.n}</b><small>${esc(c.v)}</small></div></a>`).join('');
-const mf=$('#mform');
-mf.addEventListener('input',e=>e.target.closest('.f')?.classList.remove('bad'));
-mf.onsubmit=e=>{e.preventDefault();let ok=true;[['n',v=>v.length>0],['m',v=>v.length>=10]].forEach(([n,fn])=>{const el=mf.elements[n],f=el.closest('.f'),g=fn(el.value.trim());f.classList.toggle('bad',!g);if(!g)ok=false});if(!ok)return;
-  window.open(waLink(`Halo Ihsan, aku ${mf.n.value.trim()}. ${mf.m.value.trim()}`),'_blank','noopener');toast('Membuka WhatsApp…');mf.reset()};
+/* ---------- contact ---------- */
+const IC={wa:'<path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2z"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6" fill="currentColor"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
+const CL=[{k:"wa",n:"WhatsApp",v:CFG.waShow,h:waLink('Halo Ihsan!')},{k:"ig",n:"Instagram",v:CFG.igShow,h:CFG.ig},{k:"mail",n:"Email",v:CFG.email,h:'mailto:'+CFG.email}];
+$('#cc').innerHTML=CL.map((s,i)=>`<a class="cl" href="${esc(s.h)}" ${s.h.startsWith('http')?'target="_blank" rel="noopener"':''}><i><svg viewBox="0 0 24 24">${IC[s.k]}</svg></i><div><small>${s.n}</small><b>${esc(s.v)}</b></div><span class="no">0${i+1}</span></a>`).join('')+`<button class="cl msg" id="sendm">Kirim pesan →</button>`;
+$('#sendm').onclick=openMsg;
+$('#mfoot').innerHTML=`<a class="btn d" href="${esc(waLink('Halo Ihsan!'))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" href="${esc(CFG.ig)}" target="_blank" rel="noopener">Instagram</a>`;
 
-/* ---- ketik ---- */
-(()=>{const el=$('#typed');let i=0,j=0,del=false;if(reduce){el.textContent=TYPED[0];return}
-  (function tick(){const w=TYPED[i];el.textContent=w.slice(0,j);if(!del&&j===w.length){del=true;return setTimeout(tick,1600)}
-    if(del&&j===0){del=false;i=(i+1)%TYPED.length}j+=del?-1:1;setTimeout(tick,del?40:85)})()})();
-
-/* ---- reveal, scroll-spy, hitung ---- */
-revealScan();
-const targets={works:WORKS.length,certs:CERTS.length,years:1};
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const to=targets[e.target.dataset.count],t0=performance.now();
-  (function f(t){const p=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
-$$('[data-count]').forEach(e=>cio.observe(e));
-const links=$$('.links a');
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['home','about','portfolio','experience','contact'].forEach(id=>sio.observe($('#'+id)));
-const glow=$('#glow');addEventListener('pointermove',e=>{glow.style.transform=`translate(${e.clientX-260}px,${e.clientY-260}px)`},{passive:true});
-
-/* ================= KARTU GANTUNG (tali verlet + kartu bisa digeser) ================= */
-(()=>{
-  const wrap=$('#lan'),cv=$('#rope'),ctx=cv.getContext('2d'),card=$('#card');
-  let W,H,dpr,pts=[],N=9,seg,pointer=null,dragging=false,visible=true,off={x:0,y:0};
-  function size(){const r=wrap.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    const ch=card.offsetHeight;seg=Math.max(22,(H-ch-70)/(N-1));
-    const ax=W/2;pts=[];for(let i=0;i<N;i++){const x=ax+(i===N-1?18:0);pts.push({x,y:-20+i*seg,px:x,py:-20+i*seg})}}
-  new ResizeObserver(size).observe(wrap);size();
-  new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(wrap);
-  const g=.55,damp=.992;
-  function step(){
-    const anchor={x:W/2,y:-20};
-    for(let i=1;i<N;i++){const p=pts[i],vx=(p.x-p.px)*damp,vy=(p.y-p.py)*damp;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+g}
-    pts[0].x=anchor.x;pts[0].y=anchor.y;pts[0].px=anchor.x;pts[0].py=anchor.y;
-    const last=pts[N-1];
-    if(dragging&&pointer){let tx=pointer.x-off.x,ty=pointer.y-off.y;const L=seg*(N-1)*.96,dx=tx-anchor.x,dy=Math.max(ty-anchor.y,L*.35),d=Math.hypot(dx,dy);if(d>L){tx=anchor.x+dx*L/d;ty=anchor.y+dy*L/d}else{ty=anchor.y+dy}
-      last.x+=(tx-last.x)*.35;last.y+=(ty-last.y)*.35;last.px=last.x;last.py=last.y}
-    for(let k=0;k<14;k++){
-      for(let i=0;i<N-1;i++){const a=pts[i],b=pts[i+1];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,diff=(d-seg)/d;
-        const wa=i===0?0:.5,wb=(i+1===N-1&&dragging)?0:(i===0?1:.5),tw=wa+wb||1;
-        a.x+=dx*diff*(wa/tw);a.y+=dy*diff*(wa/tw);b.x-=dx*diff*(wb/tw);b.y-=dy*diff*(wb/tw)}
-      pts[0].x=anchor.x;pts[0].y=anchor.y}
-    pts.forEach((p,i)=>{if(i>0){const hw=i===N-1?card.offsetWidth*.62:30;p.x=Math.max(hw,Math.min(W-hw,p.x));p.y=Math.min(p.y,H-card.offsetHeight+20)}});
-  }
-  function draw(){
-    const dark=document.documentElement.dataset.theme==='dark',cs=getComputedStyle(document.documentElement);
-    ctx.clearRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round';
-    ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<N;i++){const m={x:(pts[i-1].x+pts[i].x)/2,y:(pts[i-1].y+pts[i].y)/2};ctx.quadraticCurveTo(pts[i-1].x,pts[i-1].y,m.x,m.y)}ctx.lineTo(pts[N-1].x,pts[N-1].y);
-    ctx.strokeStyle=cs.getPropertyValue('--strap').trim()||'#000';ctx.lineWidth=16;ctx.stroke();
-    ctx.strokeStyle=cs.getPropertyValue('--strapl').trim();ctx.lineWidth=1;ctx.stroke();
-    ctx.fillStyle=cs.getPropertyValue('--strapt').trim();ctx.font='700 7px "DM Sans",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    for(let i=1;i<N-1;i++){const a=pts[i],b=pts[i+1],ang=Math.atan2(b.y-a.y,b.x-a.x);ctx.save();ctx.translate((a.x+b.x)/2,(a.y+b.y)/2);ctx.rotate(ang+Math.PI/2);ctx.fillText('IHSAN',0,0);ctx.restore()}
-    const l=pts[N-1],pv=pts[N-2],ang=Math.max(-1.1,Math.min(1.1,Math.atan2(l.y-pv.y,l.x-pv.x)-Math.PI/2));
-    card.style.transform=`translate(${l.x-card.offsetWidth/2}px,${l.y-4}px) rotate(${ang}rad)`;
-  }
-  (function loop(){if(visible)step();draw();requestAnimationFrame(loop)})();
-  setTimeout(()=>{if(pts[N-1])pts[N-1].x+=60},700);
-  const rel=e=>{const r=wrap.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-  card.addEventListener('pointerdown',e=>{e.preventDefault();card.setPointerCapture(e.pointerId);dragging=true;card.classList.add('drag');pointer=rel(e);const l=pts[N-1];off={x:pointer.x-l.x,y:pointer.y-l.y}});
-  card.addEventListener('pointermove',e=>{if(dragging)pointer=rel(e)});
-  const end=()=>{dragging=false;card.classList.remove('drag')};
-  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
-})();
+/* ---------- reveal, scroll-spy, counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(e=>io.observe(e));
+const tg={works:WORKS.length,certs:1};
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const to=tg[e.target.dataset.c],t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);e.target.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(f)})(t0)}));
+$$('[data-c]').forEach(e=>cio.observe(e));
+const links=$$('.links a'),sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section.s').forEach(s=>sio.observe(s));
 
 /* ---------- animasi pembuka ---------- */
 (function(){
   const pre=$('#pre'),bar=$('#pbar'),num=$('#pnum'),root=document.documentElement;
   if(!root.classList.contains('ld')||!pre)return;
-  const MIN=reduce?300:2300,t0=performance.now();let loaded=document.readyState==='complete',done=false;
+  const MIN=matchMedia('(prefers-reduced-motion:reduce)').matches?300:2300,t0=performance.now();let loaded=document.readyState==='complete',done=false;
   addEventListener('load',()=>loaded=true);
   function finish(){if(done)return;done=true;bar.style.transform='scaleX(1)';num.textContent='100%';
     setTimeout(()=>{pre.classList.add('out');root.classList.remove('ld');setTimeout(()=>pre.remove(),1300)},260)}
-  (function tick(now){const t=Math.min(1,(now-t0)/MIN),e=1-Math.pow(1-t,2.2),p=loaded?e:Math.min(e,.9);
+  (function tick(now){const t=Math.min(1,(now-t0)/MIN),e=1-Math.pow(1-t,2.2);
+    const p=loaded?e:Math.min(e,.9);
     bar.style.transform=`scaleX(${p})`;num.textContent=Math.round(p*100)+'%';
     if(t>=1&&loaded)finish();else if(now-t0>6500)finish();else requestAnimationFrame(tick)})(t0);
 })();

@@ -46,7 +46,7 @@ WORKS.forEach(w => w.img = IMG[w.id]);
 
 /* Aplikasi & bahasa — g: edit | code. img = file ikon; tanpa img = badge buatan CSS.
    inv:true = ikon hitam yang dibalik jadi putih saat mode gelap. */
-const SOFT = [  /* g = grup */
+const SOFT = [
  {g:"edit",n:"Canva",img:"images/icons/canva.png"},
  {g:"edit",n:"CapCut",img:"images/icons/capcut.png",inv:true},
  {g:"edit",n:"PixelLab",s:"background:#2f9bf3;color:#fff;font-size:22px",t:"P"},
@@ -77,12 +77,3 @@ const COURSES = [
  {n:"Ruang Edit",h:"@ruang_edit.id",ig:"https://www.instagram.com/ruang_edit.id"},
  {n:"Askarakmil Design",h:"@askarakmildesign",ig:"https://www.instagram.com/askarakmildesign"}
 ];
-
-/* Sertifikat */
-const CERTS = [
- {id:"focus",title:"Certificate of Participation",by:"Focus Squad · Collaboration Akbar EDC Idulfitri 2026 (Editing)",img:IMG.cert}
-];
-
-/* Kalimat bio & hero */
-const BIO = "Hai, aku Ihsan. Orang yang suka editing dan programming. Aku membuat poster, konten feed & story, serta tampilan UI menggunakan Canva, CapCut, PixelLab, dan PhotoCraft, sambil terus belajar membuat website dengan HTML, CSS, dan JavaScript.";
-const TYPED = ["Poster Designer","Feed & Story Creator","UI Design","Belajar Web Programming"];

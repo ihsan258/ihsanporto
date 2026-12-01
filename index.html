@@ -6,142 +6,141 @@
 <title>Ihsan — Editor & Programmer</title>
 
 <!-- favicon -->
-<link rel="icon" type="image/png" sizes="1254x1254" href="images/icons/fave.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icons/favi-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icons/favi-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="images/icons/favi-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
 
-<meta name="description" content="Portofolio Ahmad Ihsanul Islam (Ihsan): poster, konten feed & story, desain UI, dan belajar web programming.">
+<meta name="description" content="Portofolio Ahmad Ihsanul Islam (Ihsan): desain & editing lewat smartphone — poster, feed, story, UI — dan programming web.">
 <script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||'light'}catch(e){}document.documentElement.classList.add('ld')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="pre" role="status" aria-label="Memuat portofolio"><div class="pglow"></div><div class="pc"><div class="pl"><img class="logo" src="images/logo.png" alt="" width="640" height="261"></div><small>Portfolio Loading</small><div class="pb"><i id="pbar"></i></div><b id="pnum">0%</b></div></div>
-<div class="bg"></div><div class="glow" id="glow"></div>
+<svg class="waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-50 200 C 300 120, 500 320, 900 220 S 1400 160, 1500 240"/><path d="M-50 480 C 250 380, 600 600, 980 470 S 1350 400, 1500 520"/><path d="M-50 760 C 300 680, 560 860, 940 740 S 1380 700, 1500 790"/></svg>
 
 <nav>
   <a class="brand" href="#home" aria-label="Ihsan Design — ke atas"><img class="logo" src="images/logo.png" alt="Ihsan Design" width="640" height="261"></a>
-  <div class="links"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
-  <div class="nr">
-    <button class="ico-btn" id="theme" aria-label="Ganti tema"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
-    <a class="hire" id="hire" href="#contact">Hire Me</a>
-    <button class="ico-btn burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path class="b1" d="M4 8h16"/><path class="b2" d="M4 16h16"/></svg></button>
-  </div>
+  <div class="links"><a href="#work">Work</a><a href="#skills">What I Can Do</a><a href="#about">About</a><a href="#awards">Awards</a><a href="#experience">Experience</a></div>
+  <button class="ico-btn" id="theme" aria-label="Ganti tema"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="hire" href="#contact">Hire Me</a>
+  <button class="ico-btn burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path class="b1" d="M4 8h16"/><path class="b2" d="M4 16h16"/></svg></button>
 </nav>
-<div class="mmenu" id="mmenu" aria-hidden="true"><div class="mlist"><a href="#home"><small>01</small>Home</a><a href="#about"><small>02</small>About</a><a href="#portfolio"><small>03</small>Portfolio</a><a href="#experience"><small>04</small>Experience</a><a href="#contact"><small>05</small>Contact</a></div><div class="mfoot" id="mfoot"></div></div>
+<div class="mmenu" id="mmenu" aria-hidden="true"><div class="mlist"><a href="#work"><small>01</small>Work</a><a href="#skills"><small>02</small>What I Can Do</a><a href="#about"><small>03</small>About</a><a href="#awards"><small>04</small>Awards</a><a href="#experience"><small>05</small>Experience</a><a href="#contact"><small>06</small>Contact</a></div><div class="mfoot" id="mfoot"></div></div>
 
-<!-- HOME -->
-<section id="home">
-  <div class="wrap hero">
-    <div>
-      <div class="avail rv"><span class="dot"></span><span class="tag">Terbuka untuk pesanan desain</span></div>
-      <h1 class="h-wide rv" style="--d:.08s"><span>Editor</span><span class="g">&amp; Programmer</span></h1>
-      <div class="type rv" style="--d:.16s"><span id="typed"></span><i></i></div>
-      <p class="lead rv" style="--d:.22s">Hai, aku Ihsan. Aku membuat poster, konten feed &amp; story, serta tampilan UI — sambil terus belajar membuat website dengan HTML, CSS, dan JavaScript.</p>
-      <div class="chips rv" style="--d:.28s"><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">PixelLab</span><span class="chip">PhotoCraft</span></div>
-      <div class="mono-s rv" style="--d:.34s">↓ lihat karya di bawah<br>✓ terbuka untuk pesanan poster, feed, story &amp; UI</div>
-    </div>
-    <div class="lan rv" id="lan" style="--d:.2s">
-      <canvas id="rope"></canvas>
-      <div class="idcard" id="card" aria-label="Kartu ID, bisa digeser">
-        <div class="clip"></div>
-        <div class="ph"><img src="images/photo.webp" alt="Foto Ihsan" draggable="false"></div>
-        <div class="nm"><img class="clogo" src="images/logo.png" alt="Ihsan Design" draggable="false"><span>Editor · Programmer</span></div>
-      </div>
-      <div class="hint">geser kartunya</div>
-    </div>
-  </div>
-  <div class="scroll"><span>SCROLL</span><b>↓</b></div>
+<header class="hero" id="home">
+  <div class="outline" aria-hidden="true"><div class="track"><span>IHSAN</span><span>IHSAN</span><span>IHSAN</span><span>IHSAN</span></div></div>
+  <img class="photo" id="heroPhoto" alt="Foto Ihsan">
+  <div class="cap"><b>Editor &amp; Programmer</b><br>Design Professional of Smartphone</div>
+  <div class="sd">SCROLL DOWN</div>
+</header>
+
+<main>
+<section class="s" id="work" data-n="01"><div class="stop" aria-hidden="true"><span>01</span><i></i><b>Selected Work</b><em>01 / 06</em></div>
+  <div class="row"><div><div class="eyebrow rv">Selected Work</div><h2 class="h2" data-type="Work Gallery"></h2><p class="lede rv">Kumpulan karya desain dan editing yang saya buat lewat smartphone — poster, konten feed, story, hingga tampilan UI.</p></div>
+  <button class="btn l rv" id="more">Lihat Semua Karya <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></button></div>
+  <div class="tabs rv" id="tabs" role="tablist"><div class="ind" id="ind"></div></div>
+  <div class="cf" id="cf" tabindex="0" aria-label="Galeri karya, gunakan panah kiri/kanan"></div>
+  <div class="cap2" id="cap2"></div>
+  <div class="dots" id="dots"></div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="about">
-      <div>
-        <div class="tag rv">Tentang saya</div>
-        <h2 class="h-wide rv" style="--d:.06s">Ahmad<br>Ihsanul<br>Islam</h2>
-        <p class="bio rv" style="--d:.12s" id="bio"></p>
-        <div class="quote rv" style="--d:.16s">“Mengubah ide menjadi karya yang rapi, menarik, dan mudah dinikmati.”</div>
-        <div class="btns rv" style="--d:.2s">
-          <a class="btn p" href="#" id="waBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6A8 8 0 1 1 21 12z"/></svg>Chat via WhatsApp</a>
-          <a class="btn s" href="#portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>Lihat Karya</a>
-        </div>
-      </div>
-      <div class="avatar rv" style="--d:.1s"><img src="images/photo.webp" alt="Ihsan" loading="lazy"></div>
-    </div>
-    <div class="stats">
-      <div class="stat rv"><div class="l"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>KARYA</div><div class="n" data-count="works">0</div></div>
-      <div class="stat rv" style="--d:.08s"><div class="l"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>SERTIFIKAT</div><div class="n" data-count="certs">0</div></div>
-      <div class="stat rv" style="--d:.16s"><div class="l"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>TAHUN PENGABDIAN</div><div class="n" data-count="years">0</div></div>
+<div class="band" aria-hidden="true"><div class="bt"><span>Design ✦ Editing ✦ Poster ✦ Feed ✦ Story</span><span>Programming ✦ HTML ✦ CSS ✦ JavaScript</span><span>Design ✦ Editing ✦ Poster ✦ Feed ✦ Story</span><span>Programming ✦ HTML ✦ CSS ✦ JavaScript</span><span>Design ✦ Editing ✦ Poster ✦ Feed ✦ Story</span><span>Programming ✦ HTML ✦ CSS ✦ JavaScript</span><span>Design ✦ Editing ✦ Poster ✦ Feed ✦ Story</span><span>Programming ✦ HTML ✦ CSS ✦ JavaScript</span></div></div>
+<section class="s" id="skills" data-n="02"><div class="stop" aria-hidden="true"><span>02</span><i></i><b>Capabilities</b><em>02 / 06</em></div>
+  <div class="eyebrow rv">My Capabilities</div><h2 class="h2" data-type="What I Can Do"></h2>
+  <p class="lede rv">Saya menggabungkan kreativitas desain dan logika programming untuk membuat karya yang rapi, menarik, dan mudah dinikmati.</p>
+  <div class="cd">
+    <div class="tgrid rv" id="tgrid"></div>
+    <div class="cds">
+      <div class="cdc rv"><div class="top"><div class="n">01</div><div class="k">Design &amp;<br>Editing</div></div>
+        <div class="bi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <p>Membuat poster, konten feed &amp; story, desain UI, serta editing foto dan video langsung dari smartphone.</p>
+        <div class="tags"><span>Poster</span><span>Feed</span><span>Story</span><span>UI Design</span><span>Foto &amp; Video</span></div></div>
+      <div class="cdc rv" style="--d:.1s"><div class="top"><div class="n">02</div><div class="k">Web<br>Programming</div></div>
+        <div class="bi"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <p>Belajar dan membangun website responsif yang bersih dengan dasar HTML, CSS, dan JavaScript.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- PORTFOLIO -->
-<section id="portfolio">
-  <div class="wrap">
-    <div class="center rv"><h2 class="sec-t">Portfolio Showcase</h2><p class="sec-s">Jelajahi karya editing, sertifikat, dan aplikasi yang saya gunakan.</p></div>
-    <div class="tabs rv" role="tablist" id="tabs">
-      <div class="ind" id="ind"></div>
-      <button role="tab" class="on" aria-selected="true">Karya</button>
-      <button role="tab" aria-selected="false">Sertifikat</button>
-      <button role="tab" aria-selected="false">Aplikasi</button>
+<section class="s" id="about" data-n="03"><div class="stop" aria-hidden="true"><span>03</span><i></i><b>About Me</b><em>03 / 06</em></div>
+  <div class="eyebrow rv">About Me</div><h2 class="h2" data-type="Suka Editing. Suka Programming."></h2>
+  <div class="ab">
+    <div class="av rv"><img id="avImg" alt="Foto Ihsan"></div>
+    <div class="rv" style="--d:.1s">
+      <h3>Ahmad Ihsanul Islam <span class="live" title="Terbuka untuk pesanan"></span></h3>
+      <div class="st"><div><small>Karya</small><b data-c="works">0</b></div><div><small>Sertifikat</small><b data-c="certs">0</b></div><div><small>Pengabdian</small><b>1 tahun</b></div><div><small>Status</small><b>Open to work</b></div></div>
+      <p>Hai, aku Ihsan. cuma orang biasa yang suka editing dan programming. Aku membuat poster, konten feed &amp; story, serta tampilan UI menggunakan Canva, CapCut, PixelLab, dan PhotoCraft, sambil terus belajar membuat website dengan HTML, CSS, dan JavaScript.</p>
+      <p>Aku pernah mengabdi selama setahun (2024–2025) sebagai musyrif di PPS Al-Furqon Magelang. Ingin tahu lebih jauh? <a href="#experience">Lihat pengalamanku</a> atau <a href="#contact">hubungi aku</a>.</p>
     </div>
-    <div class="panel on" id="p-works">
-      <div class="filt" id="filt"></div>
-      <div class="masonry" id="workGrid"></div>
+  </div>
+  <div class="cur rv">
+    <div class="eyebrow">Currently</div>
+    <div class="curl">
+      <div class="ci"><i><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i><div><b>Creating</b><small>Poster &amp; konten kreatif</small></div></div>
+      <div class="ci"><i><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/></svg></i><div><b>Exploring</b><small>Desain UI &amp; tipografi</small></div></div>
+      <div class="ci"><i><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i><div><b>Learning</b><small>Programming web</small></div></div>
     </div>
-    <div class="panel" id="p-certs"><div class="grid3" id="certGrid"></div></div>
-    <div class="panel" id="p-tech"><div class="tech" id="techGrid"></div></div>
+    <div class="traits" aria-hidden="true"><div class="tr"><small>TRAIT</small><b>Kreatif</b></div><div class="tr"><small>TRAIT</small><b>Disiplin</b></div><div class="tr"><small>TRAIT</small><b>Teliti</b></div></div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="wrap">
-    <div class="center rv"><h2 class="sec-t">Experience &amp; Education</h2><p class="sec-s">Pengalaman mengabdi, riwayat pendidikan, dan kelas editing yang saya ikuti.</p></div>
-    <div class="xp rv">
-      <div class="xph"><div><div class="tag">Pengalaman</div><h3>Pengabdian di PPS Al-Furqon Magelang</h3></div><div class="yr"><b>2024 – 2025</b><small>1 tahun</small></div></div>
-      <div class="roles" id="roleList"></div>
-    </div>
-    <div class="two">
-      <div><div class="sub-t rv">Riwayat Pendidikan</div><div class="elist" id="eduList"></div></div>
-      <div><div class="sub-t rv">Kelas Editing</div><div class="elist" id="crsList"></div></div>
+<section class="s" id="awards" data-n="04"><div class="stop" aria-hidden="true"><span>04</span><i></i><b>Recognition</b><em>04 / 06</em></div>
+  <div class="eyebrow rv">Recognition</div><h2 class="h2" data-type="Awards and Achievements"></h2>
+  <p class="lede rv">Sertifikat dan pencapaian yang menunjukkan keikutsertaan serta semangat saya dalam dunia editing.</p>
+  <div class="aw">
+    <div class="cert rv" id="certImg" tabindex="0" role="button" aria-label="Perbesar sertifikat"><img id="certPic" alt="Certificate of Participation — Focus Squad"></div>
+    <div class="al rv" style="--d:.1s">
+      <p>Sertifikat atas partisipasi sebagai peserta dalam Collaboration Akbar EDC Idulfitri 2026 yang diselenggarakan oleh Focus Squad untuk mempererat silaturahmi di dunia editing.</p>
+      <button class="ai" id="aCert"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></i><div>Certificate of Participation<small>Focus Squad · Idulfitri 2026</small></div><em>↗</em></button>
+      <button class="ai" id="aWork"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg></i><div>Karya bertema Idul Fitri<small>Lihat desain story ucapan</small></div><em>→</em></button>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <div class="ghost rv" aria-hidden="true">Contact Me</div>
-    <div class="center rv"><h2 class="sec-t" style="position:relative">Contact Me</h2><p class="sec-s">Punya ide poster, konten, atau desain UI? Kirim pesan dan mari terhubung.</p></div>
-    <div class="cgrid">
-      <div class="cc rv">
-        <h3>Hubungi Saya</h3>
-        <p class="sub">Pesan akan dibuka di WhatsApp, jadi langsung sampai ke saya.</p>
-        <form id="mform" novalidate>
-          <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input name="n" placeholder="Nama kamu" aria-label="Nama kamu" autocomplete="name"><div class="err">Nama wajib diisi</div></div>
-          <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6A8 8 0 1 1 21 12z"/></svg><textarea name="m" placeholder="Tulis pesan kamu…" aria-label="Pesan"></textarea><div class="err">Pesan minimal 10 karakter</div></div>
-          <button class="btn send" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Kirim via WhatsApp</button>
-        </form>
-      </div>
-      <div class="cc rv" style="--d:.1s">
-        <h3>Connect With Me</h3>
-        <p class="sub">Atau hubungi lewat salah satu kanal berikut.</p>
-        <div class="soc" id="soc"></div>
-        <div class="open"><span class="dot"></span><div><b>Terbuka untuk pesanan</b><small>Poster · Feed · Story · UI Design</small></div></div>
-      </div>
-    </div>
+<div class="band" aria-hidden="true"><div class="bt"><span>Terbuka untuk pesanan ✦ Open to work</span><span>Kreatif ✦ Disiplin ✦ Teliti ✦ Terus belajar</span><span>Terbuka untuk pesanan ✦ Open to work</span><span>Kreatif ✦ Disiplin ✦ Teliti ✦ Terus belajar</span><span>Terbuka untuk pesanan ✦ Open to work</span><span>Kreatif ✦ Disiplin ✦ Teliti ✦ Terus belajar</span><span>Terbuka untuk pesanan ✦ Open to work</span><span>Kreatif ✦ Disiplin ✦ Teliti ✦ Terus belajar</span></div></div>
+<section class="s" id="experience" data-n="05"><div class="stop" aria-hidden="true"><span>05</span><i></i><b>Journey</b><em>05 / 06</em></div>
+  <div class="eyebrow rv">Journey</div><h2 class="h2" data-type="Pengalaman &amp; Pendidikan"></h2>
+  <p class="lede rv">Perjalanan saya mengabdi dan belajar di lingkungan pesantren.</p>
+  <div class="xp">
+    <div class="rv"><h4>Pengabdian di PPS Al-Furqon Magelang</h4><span class="dt">2024 – 2025 · 1 tahun</span>
+      <p>Mengabdi selama satu tahun sebagai musyrif — mendampingi santri dalam hafalan, bahasa, kehidupan asrama, dan kegiatan belajar malam.</p>
+      <a class="lk" href="https://www.instagram.com/pp_alfurqon_magelang" target="_blank" rel="noopener">Instagram Pondok ↗</a></div>
+    <div class="roles rv" style="--d:.1s" id="roleList"></div>
+  </div>
+  <div class="edu">
+    <div class="eyebrow rv">Education</div><h2 class="h2" style="font-size:clamp(1.7rem,3.4vw,2.4rem)" data-type="Riwayat Pendidikan"></h2>
+    <div class="tl" id="eduList"></div>
+  </div>
+  <div class="edu courses">
+    <div class="eyebrow rv">Courses</div><h2 class="h2" style="font-size:clamp(1.7rem,3.4vw,2.4rem)" data-type="Kelas Editing"></h2>
+    <p class="lede rv">Kelas dan komunitas editing tempat saya terus belajar.</p>
+    <div class="crs" id="crsList"></div>
   </div>
 </section>
+
+<section class="s" id="contact" data-n="06"><div class="stop" aria-hidden="true"><span>06</span><i></i><b>Get In Touch</b><em>06 / 06</em></div>
+  <div class="ct">
+    <div class="rv"><div class="eyebrow">Get In Touch</div><h2 class="big">Let's<br>work<br>together</h2>
+      <div class="sub">Terbuka untuk pesanan desain dan kolaborasi.</div>
+      <p class="lede">Butuh poster, konten feed &amp; story, atau bantuan editing? Hubungi aku lewat WhatsApp, Instagram, atau email.</p>
+      <a class="btn d" id="waBtn" href="#" target="_blank" rel="noopener">Chat via WhatsApp <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+    <div class="cc rv" style="--d:.1s" id="cc"></div>
+  </div>
+</section>
+</main>
+
+<div class="close"><h2 class="rv">Let's create<br>something memorable.</h2><a class="btn l rv" href="#contact">Hire Me →</a></div>
 <footer>© 2026 Ahmad Ihsanul Islam. All rights reserved.</footer>
 
-<div id="detail"><div class="wrap" id="dbody"></div></div>
-<div id="lb"></div>
-<div id="toast" role="status"></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="lb"><img alt=""></div><div id="toast" role="status"></div>
 
 <script src="data.js"></script>
 <script src="script.js"></script>
